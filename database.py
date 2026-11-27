@@ -42,7 +42,7 @@ def clear_movies():
     connection.commit()
     connection.close()
     
-#if netflix availability changes it in the database
+#if netflix availability changes, change it in the database
 def update_movie(movie_id, netflix_available):
     #checks all the rows of the database
     connection = sqlite3.connect("movies.db")
@@ -66,11 +66,3 @@ def delete_movie(movie_id):
     )
     connection.commit()
     connection.close()
-    
-# cursor = connection.execute("SELECT * FROM movies")
-# movies = cursor.fetchall()
-# for movie in movies:
-#     print (movie[1], movie[2])
-
-# connection.commit()
-# connection.close()

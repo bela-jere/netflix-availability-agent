@@ -3,6 +3,7 @@ import requests
 import sqlite3
 from dotenv import load_dotenv
 from database import add_movie, get_movies, clear_movies, update_movie, delete_movie
+from notifications import send_message
 
 load_dotenv()
 api_key = os.getenv("WATCHMODE_API_KEY")
@@ -49,11 +50,6 @@ def find_netflix_availability(movie_id):
     streaming_data = response.json()
     #print(streaming_data)
     netflix_available = False
-
-    #FIXME: returns nothing if there is no data about the availability. Or returns False?
-    # we want it to be added to our list. and if it becomes true, get alerted
-    # if len(streaming_data) == 0:
-    #     return None
     
     for item in streaming_data:
         if(item['name'] == 'Netflix' and item['type'] == 'sub'):
@@ -81,11 +77,10 @@ def check_watchlist():
         if netflix_available != availability:
             if netflix_available == 1:
                 print(f'{movie_name} is now available on netlfix!')
-            if netflix_available == 0: 
+                send_message(movie_name)
+            elif netflix_available == 0: 
                 print(f'{movie_name} was removed from netflix :(')
-            update_movie(movie_id, netflix_available)
-    
-    
+            update_movie(movie_id, netflix_available) 
     
 match choice:
     case "1": 
@@ -111,7 +106,6 @@ match choice:
 
         #enters user's movie data (id, title, netflix availability) -> only if it isn't already in netflix
         netflix_available = find_netflix_availability(movie_id)
-        #print(movie_id)
         if(netflix_available == False):
             add_movie(movie_id, movie_title, netflix_available)
     case "2":
