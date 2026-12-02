@@ -48,7 +48,7 @@ def update_movie(movie_id, netflix_available):
             UPDATE movies
             SET netflix_available = %s
             WHERE id = %s
-        ''', (netflix_available, movie_id))
+        ''', (int(netflix_available), movie_id))
     
 
 #deletes a specific movie
