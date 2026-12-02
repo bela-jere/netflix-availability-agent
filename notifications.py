@@ -20,5 +20,4 @@ def send_message(movie_name):
     with smtplib.SMTP_SSL("smtp.gmail.com",465,context=context) as server:
         server.login(gmail_address, gmail_app_password)
         server.send_message(message)
-        
     print("Email sent successfully")
