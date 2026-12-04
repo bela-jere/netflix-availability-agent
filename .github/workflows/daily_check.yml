@@ -3,7 +3,7 @@ name: Netflix Daily Check
 on:
   workflow_dispatch:
   schedule:
-    - cron: "42 3 * * *"
+    - cron: "*/1 * * * *"
 
 jobs:
   check-netflix:
